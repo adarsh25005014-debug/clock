@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clock & Date Display</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: #1e1e1e;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        #clock {
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        #date {
+            margin-top: 15px;
+            font-size: 1.8rem;
+            color: #ffcc00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="clock">00:00:00</div>
+    <div id="date">Loading date...</div>
+
+<script>
+    function updateClock() {
+        let now = new Date();
+
+        // CLOCK
+        let hours = now.getHours().toString().padStart(2, '0');
+        let minutes = now.getMinutes().toString().padStart(2, '0');
+        let seconds = now.getSeconds().toString().padStart(2, '0');
+        document.getElementById("clock").textContent = `${hours}:${minutes}:${seconds}`;
+
+        // DATE
+        let options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("date").textContent = now.toLocaleDateString('en-US', options);
+    }
+
+    // Update every second
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
